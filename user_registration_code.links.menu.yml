@@ -1,6 +1,6 @@
 user_registration_code.settings:
   title: 'User registration code'
-  description: 'Set the code people must enter to register.'
+  description: 'Users must enter a code when registering for a site account.'
   route_name: user_registration_code.settings
   parent: user.admin_index
   weight: 13
