@@ -1,6 +1,6 @@
 user_registration_code.settings:
   title: 'User registration code'
-  description: 'Set the registration code people must enter to register, and the field''s label, help text, error message and position.'
+  description: 'Set the code people must enter to register.'
   route_name: user_registration_code.settings
   parent: user.admin_index
   weight: 13
