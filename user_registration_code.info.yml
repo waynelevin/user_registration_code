@@ -1,7 +1,6 @@
 name: 'User Registration Code'
 type: module
 description: 'Adds a Registration code field to user accounts (stored on the user entity). People must enter the code set on the settings page to register. Uninstalling removes the field and its data.'
-package: SM Custom
 core_version_requirement: ^11.1 || ^12
 dependencies:
   - drupal:user

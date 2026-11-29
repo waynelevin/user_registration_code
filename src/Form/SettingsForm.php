@@ -46,7 +46,7 @@ final class SettingsForm extends ConfigFormBase {
     $form['registration_code'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Registration code'),
-      '#description' => $this->t('The code people must enter to register. Upper/lower case and spaces at either end are ignored. Changing it doesn\'t affect existing accounts.'),
+      '#description' => $this->t('The code people must enter to register. Case sensitive; spaces at either end are ignored. Changing it doesn\'t affect existing accounts.'),
       '#maxlength' => 64,
       '#default_value' => $config->get('registration_code') ?? '',
       '#config_target' => $target . 'registration_code',
@@ -104,7 +104,7 @@ final class SettingsForm extends ConfigFormBase {
       '#title' => $this->t('Placeholder text'),
       '#description' => $this->t('Shown inside the empty field. Leave empty for none.'),
       '#maxlength' => 255,
-      '#default_value' => $config->get('placeholder') ?? '',
+      '#default_value' => $config->get('placeholder') ?? 'Case sensitive',
       '#config_target' => $target . 'placeholder',
     ];
 

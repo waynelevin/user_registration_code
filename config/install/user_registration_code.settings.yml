@@ -3,7 +3,7 @@ enabled: true
 required: true
 registration_code: ''
 label: 'Registration code'
-placeholder: ''
+placeholder: 'Case sensitive'
 help_text: 'Enter the registration code you were given.'
 error_message: 'The registration code is not correct.'
 weight: 11

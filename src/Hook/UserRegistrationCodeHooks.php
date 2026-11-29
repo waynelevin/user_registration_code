@@ -153,7 +153,7 @@ class UserRegistrationCodeHooks {
   /**
    * Checks the entered code matches the Registration code setting.
    *
-   * Ignores spaces at either end and upper/lower case. A code that was saved
+   * Case sensitive; spaces at either end are ignored. A code that was saved
    * earlier and hasn't been changed (e.g. on the account edit form after the
    * setting has changed) is accepted, so people aren't locked out of editing
    * their account.
@@ -178,7 +178,7 @@ class UserRegistrationCodeHooks {
     }
 
     $code = trim((string) ($config->get('registration_code') ?? ''));
-    if ($code === '' || mb_strtolower($entered) !== mb_strtolower($code)) {
+    if ($code === '' || $entered !== $code) {
       $message = (string) ($config->get('error_message')
         ?: new TranslatableMarkup('The registration code is not correct.'));
       $form_state->setErrorByName(self::FIELD, $message);
