@@ -1,0 +1,12 @@
+langcode: en
+enabled: true
+required: true
+registration_code: ''
+label: 'Registration code'
+placeholder: ''
+help_text: 'Enter the registration code you were given.'
+error_message: 'The registration code is not correct.'
+weight: 11
+form_register: true
+form_admin_create: false
+form_edit: false

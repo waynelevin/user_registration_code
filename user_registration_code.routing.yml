@@ -1,0 +1,7 @@
+user_registration_code.settings:
+  path: '/admin/config/people/user-registration-code'
+  defaults:
+    _form: '\Drupal\user_registration_code\Form\SettingsForm'
+    _title: 'User registration code'
+  requirements:
+    _permission: 'administer user registration code'

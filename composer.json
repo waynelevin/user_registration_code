@@ -1,0 +1,10 @@
+{
+    "name": "waynelevin/user_registration_code",
+    "description": "Drupal 11/12 module: a Registration code field on user accounts; people must enter the code you set to register.",
+    "type": "drupal-custom-module",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://github.com/waynelevin/user_registration_code",
+    "require": {
+        "drupal/core": "^11.1 || ^12"
+    }
+}

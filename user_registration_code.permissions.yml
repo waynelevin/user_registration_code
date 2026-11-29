@@ -1,0 +1,7 @@
+administer user registration code:
+  title: 'Administer user registration field settings'
+  description: 'Change the registration code and the settings of the Registration code field.'
+  restrict access: true
+view any user registration code:
+  title: "View any user's registration code"
+  description: 'See the Registration code field on other people''s accounts. Everyone can see their own.'

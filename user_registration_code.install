@@ -1,0 +1,38 @@
+<?php
+
+/**
+ * @file
+ * Install and uninstall functions for User Registration Code.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Cache\Cache;
+use Drupal\user_registration_code\Hook\UserRegistrationCodeHooks;
+
+/**
+ * Implements hook_install().
+ */
+function user_registration_code_install(bool $is_syncing): void {
+  $field_name = UserRegistrationCodeHooks::FIELD;
+  $update_manager = \Drupal::entityDefinitionUpdateManager();
+
+  // Core normally installs the column on module install; this is a fallback.
+  if (!$update_manager->getFieldStorageDefinition($field_name, 'user')) {
+    \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
+    $definitions = \Drupal::service('entity_field.manager')->getFieldStorageDefinitions('user');
+    if (isset($definitions[$field_name])) {
+      $update_manager->installFieldStorageDefinition($field_name, 'user', 'user_registration_code', $definitions[$field_name]);
+    }
+  }
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function user_registration_code_uninstall(bool $is_syncing): void {
+  // Core removes the column and its data, and the module's settings. Clear
+  // cached user data so nothing still shows the old value.
+  \Drupal::entityTypeManager()->getStorage('user')->resetCache();
+  Cache::invalidateTags(['user_values', 'user_list']);
+}
